@@ -8,6 +8,7 @@ import pyarrow as pa
 import pytest
 from fixture_server import FixtureHandler
 
+from vgi_ufc import __version__
 from vgi_ufc import event_functions as events
 from vgi_ufc import fight_functions as fights
 from vgi_ufc import fighter_functions as fighters
@@ -103,7 +104,7 @@ def test_every_request_carries_the_honest_user_agent(fixture_env: dict[str, str]
     _run(rankings.CurrentRankingsFunction)
     _run(fights.FightCardFunction, fights.EventArgs(event_id=1291))
     agents = {agent for _, agent in FixtureHandler.requests}
-    assert agents == {"vgi-ufc/0.3.0 (+https://github.com/Query-farm/vgi-ufc)"}
+    assert agents == {f"vgi-ufc/{__version__} (+https://github.com/Query-farm/vgi-ufc)"}
 
 
 def test_cache_control_uses_shortest_lifetime() -> None:
